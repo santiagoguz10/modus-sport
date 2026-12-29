@@ -1,15 +1,28 @@
-# Modus Sport: cómo ponerla en línea
+# Modus Sport
 
-1. Crea una cuenta y un proyecto en supabase.com.
-2. En **SQL Editor**, pega y ejecuta todo `base-de-datos.sql`.
-3. En **Authentication > Users**, crea tu usuario con correo y contraseña. Luego, en SQL Editor, ejecuta esto con tu correo:
+Tienda de camisetas y chaquetas con pedidos por WhatsApp y panel en `#admin`. JavaScript con módulos nativos, sin compilación: GitHub Pages publica estos archivos tal cual.
+
+## Cómo está organizado
+
+- `js/dominio/`: reglas del negocio (precios, estampado, cupones, mensaje). No conoce la pantalla ni la base de datos.
+- `js/datos/`: de dónde salen los datos: `supabase.js` (real) y `demo.js` (muestra), con las mismas funciones.
+- `js/tienda/` y `js/admin/`: pantallas del cliente y del panel. El panel solo se descarga al abrirlo.
+- `js/ui/` y `css/`: utilidades visuales y estilos.
+- `base-de-datos/`: cambios de la base de datos, en orden.
+
+## Desarrollo
+
+Pruebas: `npm test`. Para verla en local: `python3 -m http.server` y abre `http://localhost:8000`. Con `config.js` vacío funciona en modo de muestra.
+
+## Instalarla desde cero
+
+1. Crea un proyecto en Supabase y ejecuta los archivos de `base-de-datos/` en orden, en **SQL Editor**.
+2. Crea tu usuario en **Authentication > Users** y dale permiso:
 
    ```sql
    insert into public.administradores (usuario) select id from auth.users where email = 'TU-CORREO';
    ```
 
-4. Copia la URL del proyecto y la clave **publishable** (o **anon**) en `config.js`. Nunca uses ahí la clave **secret** ni **service_role**.
-5. Sube todos los archivos de esta carpeta a tu hosting (por ejemplo, GitHub Pages).
-6. Entra al panel agregando `#admin` a la dirección de la página.
+3. Pon en `config.js` la URL del proyecto y la clave **publishable**. Nunca la **secret** ni **service_role**.
 
-El cliente puede editar el mensaje de WhatsApp antes de enviarlo: confirma siempre el total contra el panel.
+El cliente puede editar el mensaje de WhatsApp antes de enviarlo: confirma siempre el total, el estampado y el cupón contra el panel.
