@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Modus Sport</title>
+<meta name="claude:search" content="Tienda en línea de camisetas y chaquetas de fútbol de Modus Sport. El cliente elige talla y cantidad, arma su carrito y abre WhatsApp con el pedido ya escrito. Incluye un panel de administrador para fotos, precios y tallas. Diseño minimalista en negro, blanco y rojo.">
+<meta name="description" content="Camisetas y chaquetas de fútbol en Bogotá. Arma tu pedido y envíalo por WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="img/icono.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Saira:wdth,wght@112,700;112,800&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#"><img src="img/icono.png" alt=""><span id="brandName">Modus Sport</span></a>
+  <button id="openCart" class="cartbtn" type="button">Carrito <b id="cartCount">0</b></button>
+</header>
+
+<main id="shop">
+  <section class="hero">
+    <div class="herotext">
+      <img class="logo" src="img/logo.png" alt="Logo de Modus" width="150">
+      <h1 id="heroTitle"></h1>
+      <p id="heroText"></p>
+      <a class="btn red" href="#catalogo" id="goCat">Ver prendas</a>
+    </div>
+    <div class="heropic"><img id="heroPic" alt=""></div>
+  </section>
+  <section class="cat" id="catalogo">
+    <div class="tools">
+      <h2>Prendas</h2>
+      <input id="q" type="search" placeholder="Buscar prenda o equipo" aria-label="Buscar">
+    </div>
+    <div class="chips" id="cats"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+  </section>
+  <footer>
+    <img src="img/logo.png" alt="Modus" width="96">
+    <div><p id="shipText"></p><p id="contact"></p></div>
+    <a href="#admin" class="quiet">Administrar tienda</a>
+  </footer>
+</main>
+
+<main id="admin" hidden></main>
+
+<dialog id="prod" aria-label="Detalle de la prenda"></dialog>
+
+<dialog id="cart" aria-labelledby="cartT">
+  <div class="dhead"><h2 id="cartT">Tu pedido</h2><button class="x" type="button" data-close aria-label="Cerrar">×</button></div>
+  <div id="cartList"></div>
+  <form id="order" novalidate>
+    <label>Nombre<input id="oName" autocomplete="name"></label>
+    <fieldset><legend>Entrega</legend>
+      <label class="radio"><input type="radio" name="oMode" id="oShip" value="envio" checked> Envío a domicilio</label>
+      <label class="radio"><input type="radio" name="oMode" id="oPick" value="recoger"> Recoger en tienda</label>
+    </fieldset>
+    <div id="addr">
+      <label>Ciudad<input id="oCity" autocomplete="address-level2"></label>
+      <label>Dirección y barrio<input id="oAddr" autocomplete="street-address"></label>
+    </div>
+    <label>Nota (opcional)<input id="oNote" placeholder="Estampado, color, hora de entrega"></label>
+    <p class="err" id="oErr" role="alert"></p>
+    <div class="total"><span id="totLabel">Total</span><strong id="tot"></strong></div>
+    <a class="btn wa" id="send" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    <p class="small">Se abre WhatsApp con el pedido escrito. Solo falta que lo envíes.</p>
+  </form>
+</dialog>
+
+<dialog id="ask"><p id="askT"></p><div class="row"><button class="btn line" type="button" data-close>Cancelar</button><button class="btn red" type="button" id="askOk">Eliminar</button></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="config.js"></script>
+<script src="datos.js"></script>
+<script src="tienda.js"></script>
+<script src="admin.js"></script>
+</body>
+</html>
